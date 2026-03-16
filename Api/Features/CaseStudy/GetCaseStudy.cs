@@ -14,6 +14,7 @@ public static class GetCaseStudy
         string? ImageUrl,
         DateTime CreatedAt,
         DateTime UpdatedAt,
+        Guid UserId,
         List<string> Tags,
         List<GetCaseStudyResponse.ProjectLinkDto> Links
     )
@@ -48,6 +49,7 @@ public static class GetCaseStudy
                 caseStudy.ImageUrl,
                 caseStudy.CreatedAt,
                 caseStudy.UpdatedAt,
+                caseStudy.UserId,
                 caseStudy.CaseStudyTags.Select(x => x.Tag.Name).ToList(),
                 caseStudy.ProjectLinks
                     .OrderBy(x => x.Order)

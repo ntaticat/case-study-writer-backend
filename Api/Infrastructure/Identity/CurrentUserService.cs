@@ -17,7 +17,8 @@ public class CurrentUserService
         get
         {
             var claim = _httpContextAccessor.HttpContext?.User
-                .FindFirstValue(JwtRegisteredClaimNames.Sub);
+                .FindFirstValue("sub")
+                        ?? _httpContextAccessor.HttpContext?.User.FindFirstValue(ClaimTypes.NameIdentifier);
             
             return Guid.TryParse(claim, out var id) 
                 ? id 
