@@ -1,4 +1,5 @@
 using Api.Infrastructure;
+using Api.Infrastructure.Ef;
 using Microsoft.EntityFrameworkCore;
 
 namespace Api.Features.CaseStudy;

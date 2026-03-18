@@ -1,4 +1,6 @@
+using Api.Dtos;
 using Api.Infrastructure;
+using Api.Infrastructure.Ef;
 using Api.Infrastructure.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -16,11 +18,8 @@ public static class GetCaseStudy
         DateTime UpdatedAt,
         Guid UserId,
         List<string> Tags,
-        List<GetCaseStudyResponse.ProjectLinkDto> Links
-    )
-    {
-        public record ProjectLinkDto(string Label, string Url, int Order);
-    };
+        List<ProjectLinkDto> Links
+    );
 
     public sealed class Handler
     {
@@ -53,7 +52,7 @@ public static class GetCaseStudy
                 caseStudy.CaseStudyTags.Select(x => x.Tag.Name).ToList(),
                 caseStudy.ProjectLinks
                     .OrderBy(x => x.Order)
-                    .Select(x => new GetCaseStudyResponse.ProjectLinkDto(x.Label, x.Url, x.Order))
+                    .Select(x => new ProjectLinkDto(x.Label, x.Url, x.Order))
                     .ToList()
             );
         }

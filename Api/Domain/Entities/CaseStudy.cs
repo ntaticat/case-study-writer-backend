@@ -37,4 +37,13 @@ public class CaseStudy
     {
         ProjectLinks.Add(new ProjectLink(Id, label, url, order));
     }
+    
+    public void Update(string? title, string? description, string? content, string? imageUrl)
+    {
+        if (title is not null) Title = title;
+        if (description is not null) Description = description;
+        if (content is not null) Content = content;
+        if (imageUrl is not null) ImageUrl = imageUrl;
+        UpdatedAt = DateTime.UtcNow;
+    }
 }

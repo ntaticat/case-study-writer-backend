@@ -2,7 +2,7 @@ using Api.Domain.Entities;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
-namespace Api.Infrastructure;
+namespace Api.Infrastructure.Ef;
 
 public class AppDbContext : IdentityDbContext<ApplicationUser, ApplicationRole, Guid>
 {
@@ -81,6 +81,9 @@ public class AppDbContext : IdentityDbContext<ApplicationUser, ApplicationRole, 
             builder.Property(x => x.Url)
                 .IsRequired()
                 .HasMaxLength(500);
+            
+            builder.Property(x => x.Order)
+                .IsRequired();
         });
     }
 }

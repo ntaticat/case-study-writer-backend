@@ -3,7 +3,7 @@ using System.Text;
 using Api.Domain.Entities;
 using Api.Features.Auth;
 using Api.Features.CaseStudy;
-using Api.Infrastructure;
+using Api.Infrastructure.Ef;
 using Api.Infrastructure.Identity;
 using Api.Infrastructure.Jwt;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -59,6 +59,8 @@ builder.Services.AddScoped<JwtService>();
 builder.Services.AddScoped<RegisterUser.Handler>();
 builder.Services.AddScoped<LoginUser.Handler>();
 builder.Services.AddScoped<CreateCaseStudy.Handler>();
+builder.Services.AddScoped<UpdateCaseStudy.Handler>();
+builder.Services.AddScoped<DeleteCaseStudy.Handler>();
 builder.Services.AddScoped<GetCaseStudy.Handler>();
 builder.Services.AddScoped<GetCaseStudies.Handler>();
 
@@ -125,6 +127,8 @@ app.UseHttpsRedirection();
 RegisterUser.Endpoint.Map(app);
 LoginUser.Endpoint.Map(app);
 CreateCaseStudy.Endpoint.Map(app);
+UpdateCaseStudy.Endpoint.Map(app);
+DeleteCaseStudy.Endpoint.Map(app);
 GetCaseStudy.Endpoint.Map(app);
 GetCaseStudies.Endpoint.Map(app);
 

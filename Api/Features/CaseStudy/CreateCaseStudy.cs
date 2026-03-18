@@ -1,5 +1,7 @@
 using Api.Domain.Entities;
+using Api.Dtos;
 using Api.Infrastructure;
+using Api.Infrastructure.Ef;
 using Api.Infrastructure.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -13,11 +15,8 @@ public static class CreateCaseStudy
         string Content,
         string? ImageUrl,
         List<string> Tags,
-        List<CreateCaseStudyCommand.ProjectLinkDto> Links
-    )
-    {
-        public record ProjectLinkDto(string Label, string Url, int Order);
-    };
+        List<ProjectLinkDto> Links
+    );
     
     public record CreateCaseStudyResponse(Guid Id);
 
